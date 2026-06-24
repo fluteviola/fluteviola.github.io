@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#dfece8" />
+    <meta name="description" content="一个不用完成任务、只需停留片刻的窗边小世界。" />
+    <meta property="og:title" content="窗边的小世界" />
+    <meta property="og:description" content="躺着也能照料的小世界。每天两分钟，让窗外发生一点变化。" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>窗边的小世界</title>
+  </head>
+  <body>
+    <main class="app-shell" id="app">
+      <section class="screen intro-screen is-active" id="introScreen" aria-labelledby="introTitle">
+        <div class="intro-sky" aria-hidden="true">
+          <div class="intro-moon"></div>
+          <div class="intro-cloud intro-cloud-one"></div>
+          <div class="intro-cloud intro-cloud-two"></div>
+          <div class="intro-hill intro-hill-back"></div>
+          <div class="intro-hill intro-hill-front"></div>
+          <div class="intro-window">
+            <span class="intro-sprout"><i></i><i></i></span>
+          </div>
+        </div>
+
+        <div class="intro-copy">
+          <p class="eyebrow">给今天留一扇窗</p>
+          <h1 id="introTitle">窗边的小世界</h1>
+          <p class="intro-lead">这里不要求你振作。<br />只陪你安静地待一会儿。</p>
+          <button class="primary-button" id="beginButton" type="button">打开窗边</button>
+          <button class="text-button is-hidden" id="continueButton" type="button">直接回到上次的小世界</button>
+          <p class="tiny-note">没有输赢，也不会因为离开而枯萎</p>
+        </div>
+      </section>
+
+      <section class="screen mood-screen" id="moodScreen" aria-labelledby="moodTitle">
+        <header class="simple-header">
+          <button class="icon-button back-button" type="button" data-go-home aria-label="返回">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <span class="step-label">来到窗边 · 1/3</span>
+          <span class="header-spacer"></span>
+        </header>
+
+        <div class="mood-content">
+          <p class="eyebrow">不用解释原因</p>
+          <h2 id="moodTitle">如果心情是一种天气，<br />现在更像哪一种？</h2>
+          <p class="section-hint">没有准确答案，凭第一感觉就好。</p>
+
+          <div class="mood-grid" role="radiogroup" aria-label="选择现在的心情天气">
+            <button class="mood-option" type="button" role="radio" aria-checked="false" data-mood="mist" data-label="有一点雾">
+              <span class="weather-icon weather-mist" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>有一点雾</span>
+            </button>
+            <button class="mood-option" type="button" role="radio" aria-checked="false" data-mood="rain" data-label="在下着雨">
+              <span class="weather-icon weather-rain" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>在下着雨</span>
+            </button>
+            <button class="mood-option" type="button" role="radio" aria-checked="false" data-mood="wind" data-label="风有点大">
+              <span class="weather-icon weather-wind" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>风有点大</span>
+            </button>
+            <button class="mood-option" type="button" role="radio" aria-checked="false" data-mood="cloud" data-label="云压得很低">
+              <span class="weather-icon weather-cloud" aria-hidden="true"><i></i><i></i></span>
+              <span>云压得很低</span>
+            </button>
+            <button class="mood-option mood-option-wide" type="button" role="radio" aria-checked="false" data-mood="unknown" data-label="暂时说不清">
+              <span class="weather-icon weather-unknown" aria-hidden="true">…</span>
+              <span>暂时说不清</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bottom-action">
+          <button class="primary-button" id="enterWorldButton" type="button" disabled>带着这样的天气进去</button>
+        </div>
+      </section>
+
+      <section class="screen world-screen" id="worldScreen" aria-label="窗边的小世界">
+        <header class="world-header">
+          <button class="icon-button" type="button" data-go-home aria-label="回到首页"><span aria-hidden="true">⌂</span></button>
+          <div class="world-title">
+            <strong>窗边的小世界</strong>
+            <span id="dayLabel">与你相遇的第 1 天</span>
+          </div>
+          <button class="icon-button" id="soundButton" type="button" aria-label="开启环境声" aria-pressed="false">
+            <span class="sound-off" aria-hidden="true">♩</span>
+            <span class="sound-on" aria-hidden="true">♫</span>
+          </button>
+        </header>
+
+        <div class="world-view" id="worldView" data-weather="mist">
+          <div class="sky" aria-hidden="true">
+            <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="moon"></div>
+            <div class="scene-cloud cloud-one"></div>
+            <div class="scene-cloud cloud-two"></div>
+            <div class="rain-layer"></div>
+            <div class="wind-layer"><i></i><i></i><i></i></div>
+          </div>
+          <div class="mountains" aria-hidden="true">
+            <div class="mountain mountain-back"></div>
+            <div class="mountain mountain-mid"></div>
+            <div class="mountain mountain-front"></div>
+          </div>
+          <div class="lake" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="meadow" aria-hidden="true">
+            <i class="grass grass-one"></i><i class="grass grass-two"></i><i class="grass grass-three"></i>
+            <i class="flower flower-one"></i><i class="flower flower-two"></i><i class="flower flower-three"></i>
+          </div>
+
+          <div class="plant plant-stage-1" id="plant" aria-label="一株正在成长的植物">
+            <div class="plant-glow"></div>
+            <div class="stem"></div>
+            <i class="leaf leaf-one"></i>
+            <i class="leaf leaf-two"></i>
+            <i class="leaf leaf-three"></i>
+            <i class="leaf leaf-four"></i>
+            <div class="bud"><i></i><i></i><i></i><i></i><span></span></div>
+          </div>
+
+          <div class="visitor-animal creature" id="visitorAnimal" data-animal="bird" aria-hidden="true">
+            <svg class="animal-svg" viewBox="0 0 160 120"><use id="visitorAnimalUse" href="#animal-bird"></use></svg>
+          </div>
+
+          <div class="window-frame" aria-hidden="true">
+            <i class="frame-top"></i><i class="frame-left"></i><i class="frame-right"></i><i class="frame-bottom"></i>
+          </div>
+          <canvas id="fogCanvas" aria-label="蒙着薄雾的窗，用手指轻轻擦开"></canvas>
+          <div class="wipe-hint" id="wipeHint">
+            <span class="finger-mark" aria-hidden="true"></span>
+            <p>用手指轻轻擦开一点雾</p>
+          </div>
+        </div>
+
+        <section class="story-panel" aria-live="polite">
+          <div class="story-step is-active" id="wipeStep">
+            <p class="story-kicker">不必擦得很干净</p>
+            <h2>只打开一小块地方就好。</h2>
+          </div>
+
+          <div class="story-step" id="visitorStep">
+            <p class="story-kicker">窗外有一点动静</p>
+            <h2 id="visitorTitle">一只小鸟也来这里躲天气。</h2>
+            <p id="visitorDescription">它没有问你为什么难过，只是在窗边留了一个位置。</p>
+            <button class="secondary-button" id="sitButton" type="button">陪它坐一会儿</button>
+          </div>
+
+          <div class="story-step" id="careStep">
+            <p class="story-kicker">来到窗边 · 2/3</p>
+            <h2>今天想为这里做一点什么？</h2>
+            <p>什么也不做，也是一种选择。</p>
+            <div class="care-actions">
+              <button type="button" data-care="water"><span aria-hidden="true">◌</span>留一滴水</button>
+              <button type="button" data-care="light"><span aria-hidden="true">☼</span>留一束光</button>
+              <button type="button" data-care="rest"><span aria-hidden="true">—</span>只是坐坐</button>
+            </div>
+          </div>
+
+          <div class="story-step" id="reflectionStep">
+            <p class="story-kicker">来到窗边 · 3/3</p>
+            <h2>离开以前，想把什么留在这里？</h2>
+            <div class="reflection-actions">
+              <button type="button" data-memory="一片安静">一片安静</button>
+              <button type="button" data-memory="一点点力气">一点点力气</button>
+              <button type="button" data-memory="说不清的心情">说不清的心情</button>
+            </div>
+            <button class="text-button skip-button" id="skipMemoryButton" type="button">今天不想回答</button>
+          </div>
+
+          <div class="story-step complete-step" id="completeStep">
+            <div class="memory-seed" aria-hidden="true"><i></i></div>
+            <p class="story-kicker">世界记住了今天</p>
+            <h2 id="memoryResult">你在这里留下一片安静。</h2>
+            <p id="growthResult">窗边长出了一片新叶子。下次回来时，它还会在这里。</p>
+            <div class="complete-actions">
+              <button class="primary-button" id="exploreButton" type="button">和它去远一点的地方</button>
+              <button class="secondary-button compact-button" id="shareButton" type="button">邀请朋友看看这扇窗</button>
+              <button class="text-button" id="finishButton" type="button">回到门口</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen explore-screen" id="exploreScreen" aria-label="自由漫游的小世界">
+        <header class="explore-header">
+          <button class="icon-button" id="leaveExploreButton" type="button" aria-label="离开漫游"><span aria-hidden="true">‹</span></button>
+          <div class="explore-place">
+            <strong id="placeName">窗边草坡</strong>
+            <span id="distanceLabel">离窗边 0 米</span>
+          </div>
+          <button class="icon-button" id="exploreSoundButton" type="button" aria-label="开启环境声" aria-pressed="false">
+            <span class="sound-off" aria-hidden="true">♩</span>
+            <span class="sound-on" aria-hidden="true">♫</span>
+          </button>
+        </header>
+
+        <div class="explore-stage" id="exploreStage" data-weather="mist" data-zone="0">
+          <div class="explore-sky" aria-hidden="true">
+            <i class="explore-orb"></i>
+            <i class="explore-star star-a"></i><i class="explore-star star-b"></i><i class="explore-star star-c"></i>
+            <div class="explore-weather-particles"></div>
+          </div>
+          <div class="parallax-layer far-land" id="farLand" aria-hidden="true"></div>
+          <div class="parallax-layer middle-land" id="middleLand" aria-hidden="true"></div>
+          <div class="parallax-layer near-land" id="nearLand" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="explore-ground" id="exploreGround" aria-hidden="true"></div>
+
+          <div class="player-creature creature" id="playerCreature" data-animal="bird" data-action="idle" aria-label="正在散步的小动物">
+            <span class="music-notes" aria-hidden="true">♪ ♫</span>
+            <span class="sleep-marks" aria-hidden="true">z z</span>
+            <span class="food-bowl" aria-hidden="true"><i></i></span>
+            <svg class="animal-svg" viewBox="0 0 160 120"><use id="playerAnimalUse" href="#animal-bird"></use></svg>
+          </div>
+
+          <div class="explore-hint" id="exploreHint" aria-live="polite">
+            <strong>左手散步，右手做动作</strong>
+            <span>按住左侧的方向，去看看远处。</span>
+          </div>
+
+          <div class="move-zone" id="moveZone" aria-label="按住左边或右边控制移动">
+            <span class="move-zone-label">按住移动</span>
+            <div class="move-pad" aria-hidden="true">
+              <span>‹</span><i id="moveKnob"></i><span>›</span>
+            </div>
+          </div>
+
+          <div class="action-controls" aria-label="动物动作">
+            <button type="button" data-action="sing" aria-pressed="false"><span aria-hidden="true">♫</span>唱歌</button>
+            <button type="button" data-action="dance" aria-pressed="false"><span aria-hidden="true">✦</span>跳舞</button>
+            <button type="button" data-action="sleep" aria-pressed="false"><span aria-hidden="true">☾</span>睡觉</button>
+            <button type="button" data-action="eat" aria-pressed="false"><span aria-hidden="true">♨</span>吃饭</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <svg class="sprite-sheet" aria-hidden="true" width="0" height="0">
+      <defs>
+        <linearGradient id="bird-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe5a5"/><stop offset=".58" stop-color="#d6aa63"/><stop offset="1" stop-color="#a87645"/></linearGradient>
+        <linearGradient id="cat-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0ae"/><stop offset=".6" stop-color="#d88c6c"/><stop offset="1" stop-color="#a95f55"/></linearGradient>
+        <linearGradient id="dog-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edc08c"/><stop offset=".55" stop-color="#bd8151"/><stop offset="1" stop-color="#815239"/></linearGradient>
+        <linearGradient id="sheep-wool" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf2"/><stop offset=".62" stop-color="#e8ddc9"/><stop offset="1" stop-color="#c8b9a5"/></linearGradient>
+        <linearGradient id="panda-body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7aa65"/><stop offset=".58" stop-color="#d86d3e"/><stop offset="1" stop-color="#8f3e32"/></linearGradient>
+        <symbol id="animal-bird" viewBox="0 0 160 120">
+          <ellipse cx="78" cy="108" rx="48" ry="8" fill="#29483d" opacity=".14"/>
+          <path d="M38 71 12 51l34 7z" fill="#9a6344" stroke="#754a38" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="75" cy="69" rx="48" ry="32" fill="url(#bird-body)" stroke="#85593f" stroke-width="3"/>
+          <ellipse cx="65" cy="55" rx="24" ry="10" fill="#fff4c9" opacity=".32" transform="rotate(-16 65 55)"/>
+          <circle cx="113" cy="48" r="25" fill="#f2cc7d" stroke="#85593f" stroke-width="3"/>
+          <path d="M72 53c-23 2-34 18-31 38 25 3 44-10 50-35z" fill="#a96e4f" stroke="#85523e" stroke-width="2.5"/>
+          <path d="M52 72c11-8 21-9 31-6" fill="none" stroke="#dca47a" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          <path d="m134 49 23 8-23 10z" fill="#e68a4b" stroke="#9b5737" stroke-width="2"/>
+          <circle cx="119" cy="43" r="6" fill="#2d403a"/><circle cx="121" cy="41" r="2" fill="#fff"/>
+          <ellipse cx="123" cy="57" rx="7" ry="4" fill="#ef977f" opacity=".48"/>
+          <path d="M63 96v13m31-13v13M56 109h14m17 0h14" stroke="#73503d" stroke-width="4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="animal-cat" viewBox="0 0 160 120">
+          <ellipse cx="80" cy="109" rx="53" ry="8" fill="#3e3430" opacity=".15"/>
+          <path d="M35 80C7 72 10 39 29 40c14 1 14 17 3 19" fill="none" stroke="#a85f51" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="77" cy="79" rx="49" ry="29" fill="url(#cat-body)" stroke="#925449" stroke-width="3"/>
+          <ellipse cx="66" cy="69" rx="22" ry="12" fill="#ffe1c8" opacity=".44"/>
+          <circle cx="112" cy="55" r="30" fill="#e8a080" stroke="#925449" stroke-width="3"/>
+          <path d="m91 36 5-28 21 21m12 5 16-24 3 37" fill="#e8a080" stroke="#925449" stroke-width="3" stroke-linejoin="round"/>
+          <path d="m98 27 2-11 10 12m27 0 7-10 1 17" fill="#f4b2a5"/>
+          <ellipse cx="114" cy="66" rx="17" ry="12" fill="#f8c2a8"/>
+          <circle cx="102" cy="51" r="6" fill="#31443d"/><circle cx="124" cy="51" r="6" fill="#31443d"/>
+          <circle cx="104" cy="49" r="2" fill="#fff"/><circle cx="126" cy="49" r="2" fill="#fff"/>
+          <path d="m113 62 5 3-5 4m-9 3c6 4 12 4 18 0" fill="none" stroke="#714841" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="96" cy="65" rx="7" ry="4" fill="#f28f8d" opacity=".45"/><ellipse cx="132" cy="65" rx="7" ry="4" fill="#f28f8d" opacity=".45"/>
+          <path d="M96 63 77 59m19 10-20 4m44-10 19-4m-18 10 20 4" stroke="#8a514b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M53 96v12m42-12v12" stroke="#8d5148" stroke-width="9" stroke-linecap="round"/><ellipse cx="53" cy="108" rx="9" ry="4" fill="#f0b394"/><ellipse cx="95" cy="108" rx="9" ry="4" fill="#f0b394"/>
+        </symbol>
+        <symbol id="animal-dog" viewBox="0 0 160 120">
+          <ellipse cx="78" cy="109" rx="54" ry="8" fill="#3b332d" opacity=".15"/>
+          <path d="M31 74 11 56" stroke="#8c5938" stroke-width="12" stroke-linecap="round"/>
+          <ellipse cx="75" cy="79" rx="50" ry="29" fill="url(#dog-body)" stroke="#774b35" stroke-width="3"/>
+          <ellipse cx="68" cy="68" rx="24" ry="13" fill="#f4d0a5" opacity=".42"/>
+          <circle cx="112" cy="55" r="30" fill="#dca06a" stroke="#774b35" stroke-width="3"/>
+          <path d="M97 32C78 19 77 50 94 62m33-32c23-8 22 28 5 35" fill="#714932" stroke="#5b3b2d" stroke-width="2"/>
+          <ellipse cx="130" cy="65" rx="18" ry="13" fill="#f0c38e"/>
+          <circle cx="106" cy="49" r="6" fill="#2d4039"/><circle cx="108" cy="47" r="2" fill="#fff"/>
+          <ellipse cx="137" cy="61" rx="6" ry="5" fill="#2e3935"/><circle cx="139" cy="59" r="1.5" fill="#fff"/>
+          <ellipse cx="99" cy="63" rx="7" ry="4" fill="#ed947d" opacity=".42"/>
+          <path d="M130 76c-7 7-16 7-22 0" fill="none" stroke="#704637" stroke-width="3" stroke-linecap="round"/>
+          <path d="M52 96v12m42-12v12" stroke="#754a35" stroke-width="9" stroke-linecap="round"/><ellipse cx="52" cy="108" rx="9" ry="4" fill="#dfaa72"/><ellipse cx="94" cy="108" rx="9" ry="4" fill="#dfaa72"/>
+        </symbol>
+        <symbol id="animal-sheep" viewBox="0 0 160 120">
+          <ellipse cx="80" cy="109" rx="54" ry="8" fill="#36302c" opacity=".15"/>
+          <g fill="url(#sheep-wool)" stroke="#b7a793" stroke-width="2">
+            <circle cx="42" cy="68" r="26"/><circle cx="66" cy="55" r="30"/><circle cx="94" cy="62" r="29"/><circle cx="77" cy="83" r="28"/><circle cx="47" cy="85" r="23"/>
+          </g>
+          <ellipse cx="116" cy="63" rx="28" ry="32" fill="#9c7b64" stroke="#684f43" stroke-width="3"/>
+          <ellipse cx="111" cy="49" rx="13" ry="9" fill="#c6a58d" opacity=".4"/>
+          <path d="M100 47 86 31c-8 14-1 23 14 25m31-8 15-15c6 16-2 24-16 26" fill="#7c604f" stroke="#60483e" stroke-width="2"/>
+          <circle cx="108" cy="58" r="7" fill="#f8f6e8"/><circle cx="128" cy="58" r="7" fill="#f8f6e8"/>
+          <circle cx="109" cy="59" r="4" fill="#2f3e38"/><circle cx="127" cy="59" r="4" fill="#2f3e38"/>
+          <circle cx="110" cy="57" r="1.5" fill="#fff"/><circle cx="128" cy="57" r="1.5" fill="#fff"/>
+          <ellipse cx="118" cy="70" rx="6" ry="4" fill="#6e4f46"/>
+          <path d="M112 76c4 4 8 4 12 0" fill="none" stroke="#5d453d" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="100" cy="70" rx="7" ry="4" fill="#e59b91" opacity=".35"/><ellipse cx="135" cy="70" rx="7" ry="4" fill="#e59b91" opacity=".35"/>
+          <path d="M49 98v12m43-12v12" stroke="#725747" stroke-width="8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="animal-redpanda" viewBox="0 0 160 120">
+          <ellipse cx="79" cy="109" rx="55" ry="8" fill="#332d2b" opacity=".16"/>
+          <path d="M38 82C7 83 5 54 27 51c14-2 25 8 33 17" fill="none" stroke="#c7653b" stroke-width="18" stroke-linecap="round"/>
+          <path d="M19 58c5 5 10 7 16 7m-17 12c7 2 13 2 20 0" fill="none" stroke="#f0a360" stroke-width="6" stroke-linecap="round" opacity=".88"/>
+          <ellipse cx="77" cy="80" rx="47" ry="28" fill="url(#panda-body)" stroke="#783b32" stroke-width="3"/>
+          <ellipse cx="78" cy="79" rx="26" ry="18" fill="#783b38" opacity=".48"/>
+          <circle cx="112" cy="53" r="32" fill="#e7814b" stroke="#783b32" stroke-width="3"/>
+          <circle cx="93" cy="29" r="12" fill="#813d34"/><circle cx="133" cy="29" r="12" fill="#813d34"/>
+          <circle cx="94" cy="29" r="6" fill="#f3aa70"/><circle cx="132" cy="29" r="6" fill="#f3aa70"/>
+          <path d="M91 43c8-8 18-10 27-6-2 12-7 21-16 27-8-4-12-11-11-21zm42 0c-7-8-16-10-24-6 1 12 6 21 14 27 8-4 12-11 10-21z" fill="#fff0d4"/>
+          <ellipse cx="112" cy="66" rx="18" ry="14" fill="#fff0d4"/>
+          <ellipse cx="100" cy="49" rx="7" ry="9" fill="#503633"/><ellipse cx="125" cy="49" rx="7" ry="9" fill="#503633"/>
+          <circle cx="102" cy="47" r="2" fill="#fff"/><circle cx="127" cy="47" r="2" fill="#fff"/>
+          <ellipse cx="113" cy="61" rx="6" ry="5" fill="#443330"/>
+          <path d="M106 70c5 4 10 4 15 0" fill="none" stroke="#604039" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="91" cy="64" rx="7" ry="4" fill="#ee9384" opacity=".42"/><ellipse cx="135" cy="64" rx="7" ry="4" fill="#ee9384" opacity=".42"/>
+          <path d="M54 97v12m41-12v12" stroke="#603a34" stroke-width="9" stroke-linecap="round"/><ellipse cx="54" cy="109" rx="9" ry="4" fill="#9e5540"/><ellipse cx="95" cy="109" rx="9" ry="4" fill="#9e5540"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="share-guide" id="shareGuide" role="dialog" aria-modal="true" aria-labelledby="shareGuideTitle" hidden>
+      <button class="share-guide-backdrop" type="button" data-close-share aria-label="关闭分享提示"></button>
+      <div class="share-guide-card">
+        <div class="share-arrow" aria-hidden="true">↗</div>
+        <p class="eyebrow">把窗边留给一个朋友</p>
+        <h2 id="shareGuideTitle">点击右上角的「···」</h2>
+        <p>选择“分享到朋友圈”或“发送给朋友”。</p>
+        <button class="secondary-button" type="button" data-close-share>知道了</button>
+      </div>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

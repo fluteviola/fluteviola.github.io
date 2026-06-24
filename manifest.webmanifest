@@ -1,0 +1,17 @@
+{
+  "name": "窗边的小世界",
+  "short_name": "窗边世界",
+  "description": "一个不用完成任务、只需停留片刻的窗边小世界。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ee",
+  "theme_color": "#dfece8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
